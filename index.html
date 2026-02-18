@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>From Weverse to Forever</title>
+
+<style>
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #1a0033, #4b0082, #2b004f);
+    color: white;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+.section {
+    display: none;
+    padding: 60px 20px;
+    min-height: 100vh;
+}
+
+.active {
+    display: block;
+    animation: fade 0.8s ease-in-out;
+}
+
+@keyframes fade {
+    from {opacity: 0;}
+    to {opacity: 1;}
+}
+
+h1 { font-size: 30px; }
+h2 { color: #e0b3ff; }
+
+p {
+    max-width: 600px;
+    margin: 10px auto;
+    line-height: 1.6;
+}
+
+button {
+    background: #9b59ff;
+    border: none;
+    padding: 12px 25px;
+    margin: 12px;
+    border-radius: 25px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #c084ff;
+    transform: scale(1.08);
+}
+
+input {
+    padding: 10px;
+    border-radius: 20px;
+    border: none;
+    text-align: center;
+    font-size: 16px;
+}
+
+.popup {
+    margin-top: 20px;
+    font-size: 18px;
+    color: #ffd6ff;
+}
+
+.confetti {
+    position: fixed;
+    width: 8px;
+    height: 8px;
+    top: -10px;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(100vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+.stamp {
+    margin-top: 25px;
+    display: inline-block;
+    padding: 10px 20px;
+    border: 2px dashed #ffccff;
+    border-radius: 12px;
+    transform: rotate(-4deg);
+    color: #ffccff;
+}
+</style>
+</head>
+
+<body>
+
+<audio id="bgMusic" src="Friends.mp3" loop></audio>
+
+<!-- PASSWORD -->
+<div class="section active" id="passwordSection">
+    <h1>💜 Bestie Security Portal 💜</h1>
+    <p>Only real chaos partners may enter.</p>
+    <input type="password" id="passwordInput" placeholder="Enter Password">
+    <br><br>
+    <button onclick="checkPassword()">Unlock</button>
+    <p id="wrongPass" style="color:#ffaaaa;"></p>
+</div>
+
+<!-- WEVERSE -->
+<div class="section" id="weverseSection">
+    <h1>It started with one random comment…</h1>
+    <p>One reply. One impulsive girl.</p>
+    <p>And a friendship that refused to stay normal.</p>
+    <button onclick="nextSection('instagramSection')">Continue the Lore</button>
+</div>
+
+<!-- INSTAGRAM -->
+<div class="section" id="instagramSection">
+    <h1>The Migration Arc</h1>
+    <p>From Weverse to Instagram…</p>
+    <p>She texted first. That’s when I knew — this girl is fearless.</p>
+    <button onclick="nextSection('chaosSection')">Enter Chaos</button>
+</div>
+
+<!-- CHAOS -->
+<div class="section" id="chaosSection">
+    <h1>Chaotic Evidence Against Us 🤡</h1>
+
+    <button onclick="showPopup('We could rant about BTS for HOURS and still not get tired.')">🎤 BTS Rant Mode</button>
+    <button onclick="showPopup('You: Finish the show. Me: I\'m still at episode 7 😭')">📺 Episode 7 Forever</button>
+    <button onclick="showPopup('STOP GIVING SPOILERS!!! I BEGGGG YOU.')">🚨 Spoiler Queen</button>
+
+    <div class="popup" id="popupText"></div>
+
+    <br>
+    <button onclick="nextSection('emotionalSection')">Okay Fine… Let’s Get Serious</button>
+</div>
+
+<!-- EMOTIONAL -->
+<div class="section" id="emotionalSection">
+    <h1>But Behind All That Chaos… 💜</h1>
+    <p>When my own world didn’t stand beside me… you did.</p>
+    <p>From miles away, you stayed on call until my tears turned into stomach-hurting laughter.</p>
+    <p>You didn’t just become my best friend.</p>
+    <p>You became my safe place.</p>
+
+    <button onclick="nextSection('duoSection')">One Last Legendary Thing</button>
+</div>
+
+<!-- DUO -->
+<div class="section" id="duoSection">
+    <h1>Official Chaos Partnership Agreement 🤝</h1>
+
+    <p>If this world had only two Dumb & Dumber duos…</p>
+
+    <h2>Wu Suowei + Dr. Jiang</h2>
+    <p>= Legendary Chaos Energy</p>
+
+    <h2>Alshifa + Mritti</h2>
+    <p>= Even More Dangerous Version 💜</p>
+
+    <div class="stamp">Certified Dumb & Dumber Duo Since Weverse Era</div>
+
+    <br><br>
+    <button onclick="nextSection('finalSection')">Proceed to Birthday Queen 👑</button>
+</div>
+
+<!-- FINAL -->
+<div class="section" id="finalSection">
+    <h1>HAPPY BIRTHDAY ALSHIFA 💜🎉</h1>
+    <p>From Weverse to Forever.</p>
+    <p>May we continue being chaotic, impulsive, savage, and unstoppable.</p>
+    <p>Official Dumb & Dumber Duo.</p>
+    <h2>Made with chaos by Mritti 💜</h2>
+</div>
+
+<script>
+function checkPassword() {
+    const input = document.getElementById("passwordInput").value.trim();
+    if (input === "1902") {
+        showSection("weverseSection");
+        playMusic();
+        confettiBurst();
+    } else {
+        document.getElementById("wrongPass").innerText = "Fake bestie detected 🚫";
+    }
+}
+
+function showSection(id) {
+    document.querySelectorAll(".section").forEach(sec => sec.classList.remove("active"));
+    document.getElementById(id).classList.add("active");
+}
+
+function nextSection(id) {
+    showSection(id);
+    confettiBurst();
+}
+
+function showPopup(text) {
+    document.getElementById("popupText").innerText = text;
+    confettiBurst();
+}
+
+function playMusic() {
+    const music = document.getElementById("bgMusic");
+    music.play().catch(function(){});
+}
+
+function confettiBurst() {
+    for (let i = 0; i < 35; i++) {
+        let confetti = document.createElement("div");
+        confetti.className = "confetti";
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor = ["#ffffff","#c084ff","#9b59ff","#ffd6ff"][Math.floor(Math.random()*4)];
+        confetti.style.animationDuration = (Math.random()*2 + 1) + "s";
+        document.body.appendChild(confetti);
+        setTimeout(() => confetti.remove(), 2000);
+    }
+}
+</script>
+
+</body>
+</html>
